@@ -1,0 +1,286 @@
+/* ——— 1) Police locale Philosopher ——— */
+@font-face {
+  font-family: "Philosopher";
+  src: url("fonts/Philosopher-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Philosopher";
+  src: url("fonts/Philosopher-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============ 2) Variables globales (dark-only) ============ */
+:root {
+  /* Fonts */
+  --font-head: "Philosopher", Georgia, serif; 
+  --font-body: "Manrope", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+
+  /* Couleurs / styles */
+  --bg-image: url('images/fond.gif'); /* change ce chemin si besoin */
+  --overlay:  rgba(8, 10, 15, 0.55);
+  --card:     rgba(255, 255, 255, 0.12);
+  --text:     #e9edf4;
+  --muted:    #c7ccda;
+  --accent:   #9fd3ff;
+  --like:     #8bd17c;
+  --dislike:  #ff8c8c;
+  --shadow:   0 10px 40px rgba(0,0,0,.35);
+}
+
+/* ============ 3) Base ============ */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text);
+  line-height: 1.65;
+
+  /* Fond plein écran */
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Voile doux pour la lisibilité */
+.bg {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============ 4) Header ============ */
+.site-header, .site-footer { 
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.brand {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.tagline {
+  margin: .4rem 0 0;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.bio {
+  font-family: var(--font-head);
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0.8rem auto 1rem;
+  max-width: 680px;
+  line-height: 1.6;
+}
+
+/* Bouton pluie */
+.rain-btn {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(255,255,255,.15);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-family: var(--font-head);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+.rain-btn:hover {
+  background: rgba(255,255,255,.08);
+  transform: translateY(-1px);
+}
+.rain-btn[aria-pressed="true"] {
+  background: rgba(255,255,255,.15);
+  color: var(--like);
+}
+
+/* ============ 5) Grille de contenu ============ */
+.content {
+  position: relative;
+  z-index: 1;
+  padding: 1rem;
+  max-width: 1300px;
+  margin: 0 auto 3rem;
+  display: grid;
+  /* colonnes “cartes” entre 340 et 560px, centrées */
+  grid-template-columns: repeat(auto-fill, minmax(340px, 560px));
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+/* ============ 6) Cartes de poèmes ============ */
+.poem-card {
+  background: var(--card);
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  padding: 1.2rem 1.1rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255,255,255,.08);
+  height: fit-content;         /* carte = hauteur du contenu */
+  max-width: 100%;
+}
+
+/* Tailles optionnelles par carte (largeur) */
+.poem-card.sm { max-width: 420px; }
+.poem-card.md { max-width: 560px; } /* défaut */
+.poem-card.lg { max-width: 720px; }
+
+.poem-title {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 0 0 .25rem;
+}
+
+.poem-meta {
+  color: var(--muted);
+  font-size: .85rem;
+  margin-bottom: .8rem;
+}
+
+.poem-body {
+  white-space: pre-wrap;       /* garde les retours à la ligne */
+  word-break: break-word;
+  margin-bottom: .9rem;
+}
+
+/* ============ 7) Actions ============ */
+.actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  justify-content: space-between;
+}
+.vote-group {
+  display: inline-flex;
+  gap: .5rem;
+}
+button.icon {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  padding: .5rem .7rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform .08s ease, background-color .2s ease, border-color .2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-weight: 600;
+}
+button.icon:hover { transform: translateY(-1px); }
+button.icon:active { transform: translateY(0); }
+
+button.like { border-color: color-mix(in oklab, var(--like), transparent 70%); }
+button.dislike { border-color: color-mix(in oklab, var(--dislike), transparent 70%); }
+
+button.like.active {
+  background: color-mix(in oklab, var(--like), transparent 80%);
+  border-color: color-mix(in oklab, var(--like), transparent 40%);
+}
+button.dislike.active {
+  background: color-mix(in oklab, var(--dislike), transparent 80%);
+  border-color: color-mix(in oklab, var(--dislike), transparent 40%);
+}
+
+.counter {
+  font-variant-numeric: tabular-nums;
+  opacity: .9;
+}
+
+.util {
+  display: inline-flex;
+  gap: .4rem;
+  margin-left: auto;
+}
+.icon.copy { opacity: .9; }
+.icon.copy span:first-child { margin-right: .35rem; }
+
+/* ============ 8) Footer ============ */
+.site-footer a { color: var(--accent); text-underline-offset: 2px; }
+.site-footer { color: var(--muted); }
+
+/* ============ 9) Mobile ============ */
+@media (max-width: 480px) {
+  .content { grid-template-columns: 1fr; }
+  .poem-card { padding: 1rem .9rem; }
+}
+
+.rain-btn {
+  appearance: none;            /* retire le style par défaut du navigateur */
+  background: transparent;     /* pas de fond blanc */
+  color: var(--accent);
+  border: 1px solid rgba(255,255,255,.15);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-family: var(--font-head);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+.rain-btn:hover {
+  background: rgba(255,255,255,.08);
+  transform: translateY(-1px);
+}
+.rain-btn[aria-pressed="true"] {
+  background: rgba(255,255,255,.15);
+  color: var(--like);
+}
+/* === slider volume pluie === */
+.rain-volume {
+  margin-top: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-family: var(--font-head);
+}
+
+.rain-volume input[type="range"] {
+  -webkit-appearance: none;
+  width: 160px;
+  height: 4px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.rain-volume input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.rain-volume input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: var(--like);
+}

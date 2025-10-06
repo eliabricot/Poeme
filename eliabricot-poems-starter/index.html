@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eliabricot — Poèmes</title>
+  <meta name="description" content="Un petit jardin de poèmes par Eliabricot ✦ Like/Dislike inclus." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Manrope via Google (texte). Philosopher est chargée en local dans styles.css -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-background="images/fond.gif">
+  <div class="bg"></div>
+
+  <header class="site-header">
+    <h1 class="brand">Eliabricot / Yumeno </h1>
+    <p class="tagline">petit jardin de poèmes — doux, mystiques & nocturnes</p>
+
+    <p class="bio">
+      J’écris pour moi, c'est un échapatoire. Ici, je dépose des morceaux
+      de nuit, des lettres.
+      Merci à toi d'être arrivé jusqu'ici.
+    </p>
+
+    <!-- Bouton pluie uniquement -->
+    <button id="rainToggle" class="rain-btn" aria-pressed="false">🏮 pluie</button>
+  </header>
+
+  <main id="app" class="content"></main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Eliabricot</p>
+  </footer>
+
+<!-- son de pluie -->
+<audio id="bgRain" src="audio/rain.wav" preload="none" loop></audio>
+
+<!-- slider de volume -->
+<div class="rain-volume">
+  <label for="rainRange">volume</label>
+  <input type="range" id="rainRange" min="0" max="1" step="0.01" value="0.3">
+</div>
+
+<script src="app.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
